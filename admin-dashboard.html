@@ -31,17 +31,69 @@
             </ul>
         </aside>
         <main class="admin-main">
-            <div id="dashboardPage" class="admin-page">
-                <h1>Operational Admin Dashboard</h1>
-                <div class="cards">
-                    <div class="card"><h3>Registered Customers</h3><h2 id="customerCount">0</h2></div>
-                    <div class="card"><h3>Total Received Bookings</h3><h2 id="bookingCount">0</h2></div>
-                    <div class="card"><h3>Inquiries</h3><h2 id="inquiryCount">0</h2></div>
-                    <div class="card"><h3>Staff Accounts</h3><h2 id="salesCount">0</h2></div>
-                    <div class="card"><h3>Gallery Images</h3><h2 id="galleryCount">0</h2></div>
-                    <div class="card"><h3>Total Invoiced (KES)</h3><h2 id="homeInvoiced">0.00</h2></div>
-                    <div class="card"><h3>Outstanding (KES)</h3><h2 id="homeOutstanding">0.00</h2></div>
+            <div id="dashboardPage" class="admin-page ad-home">
+                <div class="ad-head">
+                    <div>
+                        <p class="ad-eyebrow" id="adDateLine">OPERATIONAL ACTIVITY MONITOR</p>
+                        <h1>Operational Admin Dashboard</h1>
+                        <p class="ad-lede">Client Activity, Bookings, Gallery &amp; Financial Telemetry &bull; Operations Hub</p>
+                    </div>
+                    <div class="ad-range">
+                        <select id="adRange" aria-label="Date range">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                            <option value="365">Last 12 months</option>
+                            <option value="0">All time</option>
+                            <option value="custom" hidden>Custom range</option>
+                        </select>
+                        <input type="date" id="adFrom" aria-label="From date">
+                        <span>to</span>
+                        <input type="date" id="adTo" aria-label="To date">
+                    </div>
                 </div>
+                <div class="ad-actions">
+                    <button type="button" id="adSearch">&#128269; Search</button>
+                    <button type="button" id="adFilter">&#9660; Filter</button>
+                    <button type="button" id="adExport">&#11015; Export CSV</button>
+                    <button type="button" id="adRefresh">&#8635; Refresh</button>
+                    <a class="primary" href="contact.html" target="_blank" rel="noopener">+ Add New Booking</a>
+                    <button type="button" id="adAudit">&#128221; Audit Activity</button>
+                </div>
+                <div class="ad-chips">
+                    <button type="button" onclick="showAdminPage('customersPage')">&#128101; Customers</button>
+                    <button type="button" onclick="showAdminPage('bookingsPage')">&#128197; Bookings</button>
+                    <button type="button" onclick="showAdminPage('inquiriesPage')">&#128172; Inquiries</button>
+                    <button type="button" onclick="showAdminPage('settingsPage')">&#128737; Staff</button>
+                    <button type="button" onclick="showAdminPage('galleryPage')">&#128444; Gallery</button>
+                    <button type="button" onclick="showAdminPage('invoicesPage')">&#129534; Invoices</button>
+                    <button type="button" onclick="showAdminPage('invoicesPage')">&#9888; Outstanding</button>
+                </div>
+                <div class="ad-cards" id="adCards"></div>
+                <div class="ad-grid">
+                    <section class="ad-panel">
+                        <h3>Operational Activity &amp; Status Distribution</h3>
+                        <p class="ad-panel-sub">Share of each activity that has reached its goal</p>
+                        <div id="adDist"></div>
+                    </section>
+                    <aside class="ad-tele" id="adTele"></aside>
+                </div>
+                <section class="ad-panel ad-log" id="adLog">
+                    <div class="ad-log-head">
+                        <div><h3>Operational Directory &amp; Activity Log</h3><p class="ad-panel-sub" id="adLogCount"></p></div>
+                        <div class="ad-log-tools">
+                            <div class="ad-tabs" id="adLogTabs"></div>
+                            <input type="search" id="adLogFilter" placeholder="Filter results...">
+                        </div>
+                    </div>
+                    <div class="ad-scroll">
+                        <table class="ad-table">
+                            <thead><tr><th>Date</th><th>Type</th><th>Activity</th><th>Status</th><th>Amount</th></tr></thead>
+                            <tbody id="adLogBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="adLogMore" class="ad-more"></div>
+                </section>
             </div>
             <div id="customersPage" class="admin-page" style="display:none;">
                 <h1>Customer Database Management</h1>

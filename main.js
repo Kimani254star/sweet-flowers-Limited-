@@ -8,6 +8,7 @@ import "./lightbox.js";
 import { openReply } from "./replies.js";
 import { rowAction } from "./actions.js";
 import { convertToInvoice, markInvoicePaid, viewInvoice } from "./invoices.js";
+import { initAdminHome } from "./admin-home.js";
 import { loadAdminDashboard, loadSalesDashboard, loadCustomerDashboard, watchTables } from "./dashboards.js";
 
 Object.assign(window, {
@@ -133,6 +134,7 @@ async function boot() {
   if (page === "admin-dashboard") {
     if (!(await requireRole(["admin"]))) return;
     const reload = () => loadAdminDashboard().catch((err) => alert(err.message));
+    initAdminHome();
     await reload();
     watchTables(["sfg_bookings", "sfg_profiles", "sfg_gallery", "sfg_quotes", "sfg_invoices"], reload);
     document.addEventListener("sfg:changed", reload);

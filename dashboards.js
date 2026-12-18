@@ -7,6 +7,7 @@ import { esc, setText, setHtml, $ } from "./ui.js";
 import { listCustomers, listStaff } from "./auth.js";
 import { listBookings } from "./bookings.js";
 import { listGallery } from "./gallery.js";
+import { renderAdminHome } from "./admin-home.js";
 
 const STATUSES = ["Pending", "Confirmed", "Completed", "Cancelled"];
 
@@ -37,7 +38,7 @@ async function loadFinance(role) {
     [quotes, invoices] = await Promise.all([listQuotes(), listInvoices()]);
   } catch (err) {
     console.error(err);
-    return;
+    return { quotes: [], invoices: [] };
   }
   const invoicedQuotes = new Set(invoices.map((i) => String(i.quote_id)));
   const total = invoices.reduce((s, i) => s + Number(i.total || 0), 0);
@@ -65,6 +66,7 @@ async function loadFinance(role) {
     const pay = canMarkPaid && i.status !== "Paid" ? ` <button class="quote-btn" data-action="mark-paid" data-id="${esc(i.id)}">Mark Paid</button>` : "";
     return `<tr><td>${esc(i.invoice_number)}</td><td>${esc(i.customer)}</td><td>${esc(i.due_date || "")}</td><td>${esc(i.currency)} ${fmt(i.total)}</td><td><strong>${esc(i.status)}</strong></td><td>${view}${pay}</td></tr>`;
   }).join("") || "<tr><td colspan='6'>No invoices yet.</td></tr>");
+  return { quotes, invoices };
 }
 
 const ROLE_LABELS = { admin: "Admin / Developer", sales: "Sales", service: "Customer Service", accounts: "Accounts" };
@@ -89,7 +91,7 @@ function bookingRows(list, editable = true, role = "admin") {
 }
 
 export async function loadAdminDashboard() {
-  await loadFinance("admin");
+  const { quotes, invoices } = await loadFinance("admin");
   const [customers, staff, bookings, gallery] = await Promise.all([listCustomers(), listStaff(), listBookings(), listGallery()]);
   setText("customerCount", customers.length);
   const inquiries = bookings.filter(isInquiry);
@@ -98,6 +100,7 @@ export async function loadAdminDashboard() {
   setText("inquiryCount", inquiries.length);
   setText("salesCount", staff.length);
   setText("galleryCount", gallery.length);
+  renderAdminHome({ customers, staff, bookings, gallery, invoices, quotes });
 
   setHtml("customerBody", customerRows(customers, "admin") || "<tr><td colspan='6'>No registered customers yet.</td></tr>");
   setHtml("bookingBody", bookingRows(realBookings, true, "admin") || "<tr><td colspan='8'>No bookings yet.</td></tr>");
