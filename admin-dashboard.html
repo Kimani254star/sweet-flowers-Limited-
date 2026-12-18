@@ -20,13 +20,12 @@
             <ul>
                 <li onclick="showAdminPage('dashboardPage')">🏠 Dashboard</li>
                 <li onclick="showAdminPage('customersPage')">👥 Customers</li>
-                <li onclick="showAdminPage('settingsPage')">⚙️ Settings</li>
+                <li onclick="showAdminPage('settingsPage')">⚙️ Settings &amp; Customization</li>
                 <li onclick="showAdminPage('galleryPage')">🖼️ Gallery Management</li>
                 <li onclick="showAdminPage('inquiriesPage')">📥 Inquiries</li>
                 <li onclick="showAdminPage('bookingsPage')">📅 Bookings Operations</li>
                 <li onclick="showAdminPage('quotesPage')">📄 Quotes</li>
                 <li onclick="showAdminPage('invoicesPage')">🧾 Invoices</li>
-                <li onclick="showAdminPage('appearancePage')">🎨 Appearance</li>
                 <li onclick="logoutAdmin()">🚪 Logout</li>
             </ul>
         </aside>
@@ -102,35 +101,83 @@
                     <tbody id="customerBody"></tbody>
                 </table>
             </div>
-            <div id="settingsPage" class="admin-page" style="display:none;">
-                <h1>Settings: Users &amp; Accounts</h1>
-                <div class="admin-form">
-                    <h3 style="margin-bottom:20px;color:#1B5E20;">Add User</h3>
-                    <form id="userForm">
-                        <label>Full Name</label>
-                        <input type="text" id="userName" required>
-                        <label>Email Address</label>
-                        <input type="email" id="userEmail" required>
-                        <label>Phone Number</label>
-                        <input type="tel" id="userPhone" required>
-                        <label>Role</label>
-                        <select id="userRole" required>
-                            <option value="sales">Sales</option>
-                            <option value="service">Customer Service</option>
-                            <option value="accounts">Accounts</option>
-                            <option value="customer">Customer</option>
-                            <option value="admin">Admin / Developer</option>
-                        </select>
-                        <label>Password</label>
-                        <input type="password" id="userPassword" minlength="6" required>
-                        <button type="submit">Add User</button>
-                    </form>
+            <div id="settingsPage" class="admin-page set-page" style="display:none;">
+                <div class="set-head">
+                    <div>
+                        <p class="set-eyebrow" id="setDateLine">SYSTEM SETTINGS &amp; CONFIGURATION</p>
+                        <h1>Settings &amp; Customization</h1>
+                        <p class="set-lede">Manage user accounts, staff permissions, application appearance, and branding themes</p>
+                    </div>
+                    <div class="set-tools">
+                        <input type="search" id="setSearch" placeholder="&#128269; Search settings, users, roles...">
+                        <button type="button" id="setExport">&#11015; Export CSV</button>
+                        <button type="button" id="setRefresh">&#8635; Refresh</button>
+                        <button type="button" class="primary" id="setAddUser">+ Add User</button>
+                        <button type="button" id="setAudit">&#128221; Audit Logs</button>
+                    </div>
                 </div>
-                <h3 style="margin-bottom:15px;color:#1B5E20;">Staff &amp; Admin Accounts</h3>
-                <table id="userTable">
-                    <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
-                    <tbody id="userBody"></tbody>
-                </table>
+                <div class="set-tabs">
+                    <button type="button" class="on" data-set-tab="setAppearance">&#127912; Appearance &amp; Branding</button>
+                    <button type="button" data-set-tab="setUsers">&#128101; Users &amp; Accounts</button>
+                    <button type="button" data-set-tab="setSecurity">&#128274; Security &amp; Permissions</button>
+                </div>
+                <div class="set-grid">
+                    <section class="set-left" id="setAppearance">
+                        <h2 class="set-sec">Appearance &amp; Branding</h2>
+                        <div data-acacia-appearance></div>
+                    </section>
+                    <section class="set-right" id="setUsers">
+                        <h2 class="set-sec">Users &amp; Accounts</h2>
+                        <div class="set-top">
+                            <div class="set-card">
+                                <h3 class="set-card-h">Add New User</h3>
+                                <form id="userForm" class="set-form">
+                                    <div><label for="userName">Full Name</label><input type="text" id="userName" placeholder="e.g. Joseph Mwangi" required></div>
+                                    <div><label for="userEmail">Email Address</label><input type="email" id="userEmail" required></div>
+                                    <div><label for="userPhone">Phone Number</label><input type="tel" id="userPhone" required></div>
+                                    <div><label for="userRole">Role</label>
+                                        <select id="userRole" required>
+                                            <option value="sales">Sales</option>
+                                            <option value="service">Customer Service</option>
+                                            <option value="accounts">Accounts</option>
+                                            <option value="customer">Customer</option>
+                                            <option value="admin">Admin / Developer</option>
+                                        </select>
+                                    </div>
+                                    <div><label for="userPassword">Password</label><input type="password" id="userPassword" minlength="6" required></div>
+                                    <div class="set-form-btn"><button type="submit" class="set-add">+ Add User</button></div>
+                                </form>
+                            </div>
+                            <aside class="set-tele" id="setTele"></aside>
+                        </div>
+                        <div class="set-card set-table-card">
+                            <h3 class="set-card-h" id="setStaffTitle">Staff &amp; Admin Accounts</h3>
+                            <div class="set-scroll">
+                                <table id="userTable" class="set-table">
+                                    <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+                                    <tbody id="userBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <section class="set-card set-sec-card" id="setSecurity">
+                    <h3 class="set-card-h">Security &amp; Permissions</h3>
+                    <p class="set-note">What each role can do in the dashboards.</p>
+                    <div class="set-scroll">
+                        <table class="set-table set-perm">
+                            <thead><tr><th>Capability</th><th>Admin / Developer</th><th>Sales</th><th>Customer Service</th><th>Accounts</th></tr></thead>
+                            <tbody>
+                                <tr><td>View customers, inquiries, bookings, quotes &amp; invoices</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+                                <tr><td>Edit bookings &amp; inquiries</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&mdash;</td></tr>
+                                <tr><td>Edit invoices &amp; mark them paid</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>&#10003;</td></tr>
+                                <tr><td>Delete invoices</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                                <tr><td>Gallery management</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                                <tr><td>Settings, users &amp; accounts</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
             </div>
 
             <div id="galleryPage" class="admin-page gal-page" style="display:none;">
@@ -196,48 +243,10 @@
                 </div>
             </div>
 
-            <div id="bookingsPage" class="admin-page" style="display:none;">
-                <h1>Booking Operational Database Requests</h1>
-                <table id="bookingTable">
-                    <thead><tr><th>#</th><th>Customer Name</th><th>Email / Phone</th><th>Service Type</th><th>Target Date</th><th>Status</th><th>Quote</th><th>Actions</th></tr></thead>
-                    <tbody id="bookingBody"></tbody>
-                </table>
-            </div>
-            <div id="inquiriesPage" class="admin-page" style="display:none;">
-                <h1>Inquiries</h1>
-                <p style="margin-bottom:15px;">Quote requests sent from the website. Reply, or create a quote for the customer.</p>
-                <table>
-                    <thead><tr><th>#</th><th>Customer Name</th><th>Email / Phone</th><th>Service Requested</th><th>Target Date</th><th>Status</th><th>Quote</th><th>Actions</th></tr></thead>
-                    <tbody id="inquiryBody"></tbody>
-                </table>
-            </div>
-            <div id="quotesPage" class="admin-page" style="display:none;">
-                <h1>Quotes</h1>
-                <div class="cards">
-                    <div class="card"><h3>Quotes Sent</h3><h2 id="finQuoteCount">0</h2></div>
-                </div>
-                <table>
-                    <thead><tr><th>Quote No.</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
-                    <tbody id="financeQuoteBody"></tbody>
-                </table>
-            </div>
-            <div id="invoicesPage" class="admin-page" style="display:none;">
-                <h1>Invoices</h1>
-                <div class="cards">
-                    <div class="card"><h3>Invoices</h3><h2 id="finInvoiceCount">0</h2></div>
-                    <div class="card"><h3>Total Invoiced (KES)</h3><h2 id="finInvoiced">0.00</h2></div>
-                    <div class="card"><h3>Paid (KES)</h3><h2 id="finPaid">0.00</h2></div>
-                    <div class="card"><h3>Outstanding (KES)</h3><h2 id="finOutstanding">0.00</h2></div>
-                </div>
-                <table>
-                    <thead><tr><th>Invoice No.</th><th>Customer</th><th>Due</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
-                    <tbody id="financeInvoiceBody"></tbody>
-                </table>
-            </div>
-            <div id="appearancePage" class="admin-page" style="display:none;">
-                <h1>Appearance</h1>
-                <div data-acacia-appearance></div>
-            </div>
+            <div id="inquiriesPage" class="admin-page" style="display:none;"></div>
+            <div id="bookingsPage" class="admin-page" style="display:none;"></div>
+            <div id="quotesPage" class="admin-page" style="display:none;"></div>
+            <div id="invoicesPage" class="admin-page" style="display:none;"></div>
         </main>
     </div>
 </section>

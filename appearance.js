@@ -40,7 +40,7 @@
   var WEBFONT_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@400;700&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap";
 
   function get() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
-  function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); localStorage.setItem(KEY + "_ts", String(Date.now())); } catch (e) {} }
 
   function loadWebFont(font) {
     if (!font) return;
@@ -125,12 +125,13 @@
       '<div class="acap-card">' +
       '<div class="acap-head"><h3>🎨 Appearance</h3><span class="acap-tag">Theme</span></div>' +
       '<div class="acap-body">' +
-      '<div><label class="acap-l">Sidebar colour</label><div class="acap-row"><input type="color" data-acap="sbBg"><span class="acap-v" data-acap-val="sbBg"></span></div><div class="acap-sws">' + sw + '</div></div>' +
-      '<div><label class="acap-l">Sidebar text colour</label><div class="acap-row"><input type="color" data-acap="sbText"><span class="acap-v" data-acap-val="sbText"></span></div></div>' +
-      '<div><label class="acap-l">Font</label><select data-acap="font">' + fonts + '</select></div>' +
-      '<div><label class="acap-l">Font style</label><select data-acap="fstyle">' + styles + '</select></div>' +
-      '<div><label class="acap-l">Font size</label><select data-acap="fs">' + sizes + '</select></div>' +
-      '<button type="button" class="acap-reset" data-acap-reset>Reset appearance</button>' +
+      '<div><label class="acap-l">Sidebar Colour</label><div class="acap-row"><input type="color" data-acap="sbBg"><span class="acap-v" data-acap-val="sbBg"></span></div><div class="acap-sws">' + sw + '</div></div>' +
+      '<div><label class="acap-l">Sidebar Text Colour</label><div class="acap-row"><input type="color" data-acap="sbText"><span class="acap-v" data-acap-val="sbText"></span></div></div>' +
+      '<div><label class="acap-l">Font Family</label><select data-acap="font">' + fonts + '</select></div>' +
+      '<div><label class="acap-l">Font Style</label><select data-acap="fstyle">' + styles + '</select></div>' +
+      '<div><label class="acap-l">Font Size</label><select data-acap="fs">' + sizes + '</select></div>' +
+      '<button type="button" class="acap-reset" data-acap-reset>&#8635; Reset appearance</button>' +
+      '<button type="button" class="acap-save" data-acap-save>Save Changes</button>' +
       '<p class="acap-note">Changes apply instantly and are remembered on this device.</p>' +
       '</div></div>';
   }
@@ -145,7 +146,15 @@
     });
     document.querySelectorAll("[data-acap-val]").forEach(function (el) {
       var k = el.getAttribute("data-acap-val");
-      el.textContent = a[k] || "site default";
+      el.textContent = a[k] ? a[k].toLowerCase() : "site default";
+    });
+    markSwatches();
+  }
+  function markSwatches() {
+    var a = get();
+    document.querySelectorAll("[data-acap-preset]").forEach(function (b) {
+      var p = PRESETS[+b.getAttribute("data-acap-preset")];
+      b.classList.toggle("on", !!a.sbBg && a.sbBg.toLowerCase() === p[0].toLowerCase());
     });
   }
   function mount() {
@@ -172,9 +181,16 @@
     if (k && el.tagName === "SELECT") setKey(k, el.value);
   });
   document.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-acap-preset],[data-acap-reset]") : null;
+    var t = e.target.closest ? e.target.closest("[data-acap-preset],[data-acap-reset],[data-acap-save]") : null;
     if (!t) return;
-    if (t.hasAttribute("data-acap-reset")) { try { localStorage.removeItem(KEY); } catch (x) {} apply(); return; }
+    if (t.hasAttribute("data-acap-save")) {
+      save(get()); apply();
+      var o = t.textContent; t.textContent = "Saved \u2713";
+      setTimeout(function () { t.textContent = o; }, 1500);
+      document.dispatchEvent(new Event("sfg:changed"));
+      return;
+    }
+    if (t.hasAttribute("data-acap-reset")) { try { localStorage.removeItem(KEY); localStorage.setItem(KEY + "_ts", String(Date.now())); } catch (x) {} apply(); return; }
     var p = PRESETS[+t.getAttribute("data-acap-preset")];
     var a = get(); a.sbBg = p[0]; a.sbText = p[1]; save(a); apply();
   });
@@ -182,23 +198,26 @@
   var base = document.createElement("style");
   base.id = "acap-base";
   base.textContent =
-    ".acap-card{border:1px solid rgba(128,128,128,.28);border-radius:10px;padding:18px 20px;max-width:560px;background:transparent;color:inherit;margin-bottom:16px}" +
-    ".acap-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(128,128,128,.22);padding-bottom:10px;margin-bottom:14px}" +
+    ".acap-card{border:1px solid #e5e7eb;border-radius:14px;padding:0;max-width:560px;background:#fff;color:#111827;margin-bottom:16px;overflow:hidden}" +
+    ".acap-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eef0f3;padding:16px 18px}" +
     ".acap-head h3{margin:0;font-size:15px;font-weight:700}" +
-    ".acap-tag{font-size:11px;padding:2px 8px;border-radius:5px;background:rgba(128,128,128,.16)}" +
-    ".acap-body{display:flex;flex-direction:column;gap:14px}" +
-    ".acap-l{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:5px}" +
+    ".acap-tag{font-size:11px;padding:3px 9px;border-radius:6px;background:#eef0f3;color:#4b5563}" +
+    ".acap-body{display:flex;flex-direction:column;gap:14px;padding:18px}" +
+    ".acap-l{display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:6px}" +
     ".acap-row{display:flex;align-items:center;gap:10px}" +
-    ".acap-row input[type=color]{width:56px;height:36px;padding:2px;border:1px solid rgba(128,128,128,.4);border-radius:6px;background:transparent;cursor:pointer}" +
-    ".acap-v{font-size:12px;opacity:.65}" +
-    ".acap-sws{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}" +
-    ".acap-sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(128,128,128,.45);padding:0;cursor:pointer}" +
+    ".acap-row input[type=color]{width:42px;height:38px;padding:3px;border:1px solid #d1d5db;border-radius:8px;background:#fff;cursor:pointer}" +
+    ".acap-v{font-size:13px;color:#4b5563}" +
+    ".acap-sws{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}" +
+    ".acap-sw{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.18);padding:0;cursor:pointer;box-sizing:content-box}" +
+    ".acap-sw.on{outline:2px solid #6b7280;outline-offset:2px}" +
     ".acap-sw:hover{transform:scale(1.12)}" +
-    ".acap-card select{width:100%;padding:8px 10px;border:1px solid rgba(128,128,128,.4);border-radius:7px;background:transparent;color:inherit;font-size:13px}" +
+    ".acap-card select{width:100%;height:40px;padding:0 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#111827;font-size:13px}" +
     ".acap-card select option,.acap-card select optgroup{color:#222;background:#fff}" +
-    ".acap-reset{width:100%;padding:9px 12px;border:1px solid rgba(128,128,128,.45);border-radius:7px;background:transparent;color:inherit;font-size:13px;cursor:pointer}" +
-    ".acap-reset:hover{background:rgba(128,128,128,.12)}" +
-    ".acap-note{margin:0;font-size:11.5px;opacity:.6}";
+    ".acap-reset{width:100%;height:40px;padding:0 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#111827;font-size:13px;cursor:pointer}" +
+    ".acap-reset:hover{background:#f3f4f6}" +
+    ".acap-save{width:100%;height:42px;border:0;border-radius:8px;background:#1f2d3a;color:#fff;font-size:13px;font-weight:600;cursor:pointer}" +
+    ".acap-save:hover{background:#111c26}" +
+    ".acap-note{margin:0;font-size:11.5px;color:#6b7280}";
   (document.head || document.documentElement).appendChild(base);
 
   apply();

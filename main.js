@@ -10,7 +10,8 @@ import { rowAction } from "./actions.js";
 import { convertToInvoice, markInvoicePaid, viewInvoice } from "./invoices.js";
 import { initAdminHome } from "./admin-home.js";
 import { initGalleryAdmin } from "./gallery-admin.js";
-import { loadAdminDashboard, loadSalesDashboard, loadCustomerDashboard, watchTables } from "./dashboards.js";
+import { initOps } from "./ops-pages.js";
+import { initSettings, loadAdminDashboard, loadSalesDashboard, loadCustomerDashboard, watchTables } from "./dashboards.js";
 
 Object.assign(window, {
   openLogin, closeLogin, openRegister, closeRegister, openForgot, closeForgot,
@@ -136,7 +137,9 @@ async function boot() {
     if (!(await requireRole(["admin"]))) return;
     const reload = () => loadAdminDashboard().catch((err) => alert(err.message));
     initAdminHome();
+    initSettings();
     initGalleryAdmin();
+    initOps();
     await reload();
     watchTables(["sfg_bookings", "sfg_profiles", "sfg_gallery", "sfg_quotes", "sfg_invoices"], reload);
     document.addEventListener("sfg:changed", reload);

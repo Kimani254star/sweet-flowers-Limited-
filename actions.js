@@ -11,7 +11,7 @@ export const rememberRecord = (kind, id, row) => records.set(kind + ":" + id, ro
 export function actionButtons(kind, id, o = {}) {
   const b = (op, label, cls) =>
     `<button type="button" class="act-btn ${cls}" data-action="row" data-op="${op}" data-kind="${kind}" data-id="${esc(id)}">${label}</button>`;
-  return `<div class="act-wrap">${b("preview", "Preview", "act-preview")}${o.edit === false ? "" : b("edit", "Edit", "act-edit")}${b("email", "Email", "act-email")}${o.del === false ? "" : b("delete", "Delete", "act-delete")}</div>`;
+  return `<div class="act-wrap">${b("preview", "Preview", "act-preview")}${o.edit === false ? "" : b("edit", "Edit", "act-edit")}${b("email", "Email", "act-email")}${o.perm ? b("permissions", "Permissions", "act-perm") : ""}${o.del === false ? "" : b("delete", "Delete", "act-delete")}</div>`;
 }
 
 const changed = () => document.dispatchEvent(new CustomEvent("sfg:changed"));
@@ -98,6 +98,16 @@ const person = (staff) => ({
     ...(staff ? [{ key: "role", label: "Role", type: "select", options: ROLE_OPTIONS, value: r.role }] : [])
   ], (v) => update("sfg_profiles", r.id, staff ? { name: v.name, phone: v.phone, role: v.role } : { name: v.name, phone: v.phone })),
   email: (r) => mail(r.email, "Sweet Flower Garden", `Hello ${r.name || ""},\n\n`),
+  permissions: (r) => {
+    const can = {
+      admin: ["View everything", "Edit bookings, inquiries and invoices", "Delete records", "Manage gallery", "Manage settings and user accounts"],
+      sales: ["View customers, inquiries, bookings, quotes and invoices", "Edit bookings and inquiries"],
+      service: ["View customers, inquiries, bookings, quotes and invoices", "Edit bookings and inquiries"],
+      accounts: ["View customers, inquiries, bookings, quotes and invoices", "Edit invoices and mark them paid"]
+    }[r.role] || ["View their own bookings and quotes"];
+    const label = ROLE_OPTIONS.find((o) => o[0] === r.role)?.[1] || r.role;
+    modal("sfgPreviewModal", `<h2>Permissions: ${esc(r.name || r.email)}</h2><p><strong>Role:</strong> ${esc(label)}</p><ul style="margin:8px 0 0 18px;line-height:1.7">${can.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p class="modal-note" style="margin-top:12px">Change the role with Edit.</p>`);
+  },
   delete: async (r) => {
     if (staff) {
       if (!confirm("Delete this staff account? Their staff access is removed and they become a plain customer.")) return;

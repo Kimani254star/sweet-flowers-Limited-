@@ -9,6 +9,7 @@ import { listBookings } from "./bookings.js";
 import { listGallery } from "./gallery.js";
 import { renderGalleryAdmin } from "./gallery-admin.js";
 import { renderAdminHome } from "./admin-home.js";
+import { renderOps } from "./ops-pages.js";
 
 const STATUSES = ["Pending", "Confirmed", "Completed", "Cancelled"];
 
@@ -91,6 +92,72 @@ function bookingRows(list, editable = true, role = "admin") {
   </tr>`).join("");
 }
 
+const initials = (n) => String(n || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+let staffList = [];
+
+function readAppearance() {
+  try { return JSON.parse(localStorage.getItem("sfg_appearance") || "{}") || {}; } catch (e) { return {}; }
+}
+
+function renderSettings(staff) {
+  staffList = staff;
+  const q = ($("setSearch")?.value || "").trim().toLowerCase();
+  const shown = q ? staff.filter((u) => [u.name, u.email, u.phone, ROLE_LABELS[u.role], u.role].join(" ").toLowerCase().includes(q)) : staff;
+  setHtml("setStaffTitle", `Staff &amp; Admin Accounts (${staff.length} Total)`);
+  setHtml("userBody", shown.map((u, i) => `<tr>
+    <td>${i + 1}</td>
+    <td><span class="set-user"><span class="set-av">${esc(initials(u.name))}</span>${esc(u.name)}</span></td>
+    <td>${esc(u.phone || "\u2014")}</td><td>${esc(u.email)}</td>
+    <td>${esc(ROLE_LABELS[u.role] || u.role)}</td>
+    <td><span class="set-status">Active</span></td>
+    <td>${actionButtons("staff", u.id, { del: u.role !== "admin", perm: true })}</td>
+  </tr>`).join("") || `<tr><td colspan="7" class="set-empty">${q ? "No accounts match your search." : "No staff accounts yet."}</td></tr>`);
+
+  const count = (r) => staff.filter((u) => u.role === r).length;
+  const a = readAppearance();
+  const ts = Number(localStorage.getItem("sfg_appearance_ts") || 0);
+  const when = ts ? new Date(ts) : null;
+  const today = when && when.toDateString() === new Date().toDateString();
+  const last = when ? (today ? "Today at " : when.toLocaleDateString() + " ") + when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "No changes yet";
+  const theme = a.sbBg ? `Custom ${a.sbBg.toUpperCase()}` : "Site default";
+  const admins = count("admin");
+  setHtml("setTele", `<h3>Account &amp; System Telemetry</h3>
+    <div class="set-tele-row"><span>Total Active Staff</span><b>${staff.length} Users</b></div>
+    <p class="set-tele-label">Roles Assigned</p>
+    <div class="set-tele-row"><span>Admin / Developer</span><b>${admins}</b></div>
+    <div class="set-tele-row"><span>Sales</span><b>${count("sales")}</b></div>
+    <div class="set-tele-row"><span>Customer Service</span><b>${count("service")}</b></div>
+    <div class="set-tele-row"><span>Accounts</span><b>${count("accounts")}</b></div>
+    <div class="set-tele-row"><span>Current Active Theme</span><b>${esc(theme)}</b></div>
+    <div class="set-tele-row"><span>Last Configuration Update</span><b>${esc(last)}</b></div>
+    <div class="set-insight"><b>Insight:</b> ${admins} administrative account${admins === 1 ? " is" : "s are"} active.${admins ? " Multi-factor authentication is recommended for developer roles." : ""}</div>
+    <button type="button" class="set-audit" data-set-tab="setSecurity">Audit Permissions</button>`);
+}
+
+export function initSettings() {
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-set-tab]");
+    if (!t) return;
+    document.querySelectorAll(".set-tabs [data-set-tab]").forEach((x) => x.classList.toggle("on", x.dataset.setTab === t.dataset.setTab));
+    $(t.dataset.setTab)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("setSearch")?.addEventListener("input", () => renderSettings(staffList));
+  $("setRefresh")?.addEventListener("click", () => document.dispatchEvent(new Event("sfg:changed")));
+  $("setAddUser")?.addEventListener("click", () => { $("setUsers")?.scrollIntoView({ behavior: "smooth" }); $("userName")?.focus(); });
+  $("setAudit")?.addEventListener("click", () => { window.showAdminPage?.("dashboardPage"); setTimeout(() => $("adLog")?.scrollIntoView({ behavior: "smooth" }), 50); });
+  $("setExport")?.addEventListener("click", () => {
+    const rows = [["Name", "Phone", "Email", "Role", "Status"], ...staffList.map((u) => [u.name, u.phone, u.email, ROLE_LABELS[u.role] || u.role, "Active"])];
+    const csv = rows.map((r) => r.map((c) => '"' + String(c ?? "").replace(/"/g, '""') + '"').join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = "staff-accounts.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  const d = $("setDateLine");
+  if (d) d.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }).toUpperCase() + " \u2022 SYSTEM SETTINGS & CONFIGURATION";
+}
+
 export async function loadAdminDashboard() {
   const { quotes, invoices } = await loadFinance("admin");
   const [customers, staff, bookings, gallery] = await Promise.all([listCustomers(), listStaff(), listBookings(), listGallery()]);
@@ -106,14 +173,11 @@ export async function loadAdminDashboard() {
   setHtml("customerBody", customerRows(customers, "admin") || "<tr><td colspan='6'>No registered customers yet.</td></tr>");
   setHtml("bookingBody", bookingRows(realBookings, true, "admin") || "<tr><td colspan='8'>No bookings yet.</td></tr>");
   setHtml("inquiryBody", bookingRows(inquiries, true, "admin") || "<tr><td colspan='8'>No inquiries yet.</td></tr>");
+  renderOps({ inquiries, bookings: realBookings, quotes, invoices });
 
   staff.forEach((u) => rememberRecord("staff", u.id, u));
   gallery.forEach((g) => rememberRecord("gallery", g.id, g));
-  setHtml("userBody", staff.map((u, i) => `<tr>
-    <td>${i + 1}</td><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${esc(u.email)}</td>
-    <td>${esc(ROLE_LABELS[u.role] || u.role)}</td>
-    <td>${actionButtons("staff", u.id, { del: u.role !== "admin" })}</td>
-  </tr>`).join("") || "<tr><td colspan='6'>No staff accounts yet.</td></tr>");
+  renderSettings(staff);
 
   renderGalleryAdmin(gallery);
 }
