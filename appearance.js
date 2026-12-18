@@ -7,43 +7,43 @@
   var RBI = CFG.rightitems || "#acxsbBar button, #rightSidebar button, #rightSidebar a";
   function sel(list, suffix) { return list.split(",").map(function (x) { return x.trim() + (suffix || ""); }).join(","); }
   var PRESETS = [
-    ["#1B5E20", "#FFFFFF"], ["#2E7D32", "#FFFFFF"], ["#0A1615", "#E7ECEB"], ["#1e3a8a", "#E8EEFF"],
-    ["#4c1d95", "#F1E9FF"], ["#7f1d1d", "#FFEDED"], ["#374151", "#F3F4F6"], ["#ffffff", "#1B5E20"]
+    ["#111827", "#F3F4F6"], ["#3b5bdb", "#FFFFFF"], ["#0A1615", "#E7ECEB"], ["#1e3a8a", "#E8EEFF"],
+    ["#4c1d95", "#F1E9FF"], ["#7f1d1d", "#FFEDED"], ["#374151", "#F3F4F6"], ["#ffffff", "#1e3a8a"]
   ];
   var FONTS = [
     ["Default", [["", "Site default"]]],
-    ["Sans-serif (web fonts)", [
-      ["'Inter', system-ui, sans-serif", "Inter"], ["'Roboto', system-ui, sans-serif", "Roboto"], ["'Open Sans', system-ui, sans-serif", "Open Sans"],
-      ["'Lato', system-ui, sans-serif", "Lato"], ["'Poppins', system-ui, sans-serif", "Poppins"], ["'Montserrat', system-ui, sans-serif", "Montserrat"],
-      ["'Nunito', system-ui, sans-serif", "Nunito"], ["'Source Sans 3', system-ui, sans-serif", "Source Sans Pro"], ["'Raleway', system-ui, sans-serif", "Raleway"],
-      ["'Work Sans', system-ui, sans-serif", "Work Sans"], ["'Rubik', system-ui, sans-serif", "Rubik"], ["'Mulish', system-ui, sans-serif", "Mulish"],
-      ["'Quicksand', system-ui, sans-serif", "Quicksand"], ["'Karla', system-ui, sans-serif", "Karla"], ["'DM Sans', system-ui, sans-serif", "DM Sans"],
-      ["'Manrope', system-ui, sans-serif", "Manrope"], ["'Josefin Sans', system-ui, sans-serif", "Josefin Sans"], ["'Oswald', system-ui, sans-serif", "Oswald"],
-      ["'PT Sans', system-ui, sans-serif", "PT Sans"], ["'Ubuntu', system-ui, sans-serif", "Ubuntu"], ["'Fira Sans', system-ui, sans-serif", "Fira Sans"],
-      ["'Noto Sans', system-ui, sans-serif", "Noto Sans"], ["'Space Grotesk', system-ui, sans-serif", "Space Grotesk"], ["'Barlow', system-ui, sans-serif", "Barlow"],
-      ["'Cabin', system-ui, sans-serif", "Cabin"]]],
-    ["Serif (web fonts)", [
-      ["'Merriweather', Georgia, serif", "Merriweather"], ["'Playfair Display', Georgia, serif", "Playfair Display"], ["'Crimson Text', Georgia, serif", "Crimson Text"],
-      ["'Lora', Georgia, serif", "Lora"], ["'EB Garamond', Georgia, serif", "EB Garamond"], ["'Libre Baskerville', Georgia, serif", "Libre Baskerville"],
-      ["'PT Serif', Georgia, serif", "PT Serif"]]],
-    ["Monospace (web fonts)", [
-      ["'Roboto Mono', ui-monospace, 'Courier New', monospace", "Roboto Mono"], ["'JetBrains Mono', monospace", "JetBrains Mono"],
-      ["'Fira Code', monospace", "Fira Code"], ["'Source Code Pro', monospace", "Source Code Pro"]]],
-    ["System fonts", [
-      ["Cambria, 'Hoefler Text', 'Liberation Serif', Georgia, serif", "Cambria"], ["Georgia, 'Times New Roman', serif", "Georgia"], ["'Times New Roman', Times, serif", "Times New Roman"],
-      ["'Palatino Linotype', Palatino, serif", "Palatino"], ["Garamond, serif", "Garamond"], ["Arial, Helvetica, sans-serif", "Arial"],
-      ["Verdana, Geneva, sans-serif", "Verdana"], ["Tahoma, Geneva, sans-serif", "Tahoma"], ["'Trebuchet MS', sans-serif", "Trebuchet MS"],
-      ["'Segoe UI', Roboto, sans-serif", "Segoe UI"], ["Calibri, Candara, sans-serif", "Calibri"], ["system-ui, -apple-system, sans-serif", "System default"],
-      ["'Courier New', ui-monospace, monospace", "Courier New"]]]
+    ["A", [["Aptos, system-ui, sans-serif", "Aptos"], ["Arial, system-ui, sans-serif", "Arial"], ["'Arial Black', Arial, sans-serif", "Arial Black"]]],
+    ["B", [["Bahnschrift, system-ui, sans-serif", "Bahnschrift"], ["Baskerville, 'Baskerville Old Face', Georgia, serif", "Baskerville"], ["'Book Antiqua', Palatino, Georgia, serif", "Book Antiqua"]]],
+    ["C", [["Calibri, system-ui, sans-serif", "Calibri"], ["Cambria, Georgia, serif", "Cambria"], ["'Century Gothic', system-ui, sans-serif", "Century Gothic"]]],
+    ["D", [["Dubai, system-ui, sans-serif", "Dubai"]]],
+    ["E", [["Ebrima, system-ui, sans-serif", "Ebrima"], ["Elephant, Georgia, serif", "Elephant"], ["'Engravers MT', Georgia, serif", "Engravers MT"]]],
+    ["F", [["Forte, cursive", "Forte"], ["'Franklin Gothic', system-ui, sans-serif", "Franklin Gothic"], ["'Freestyle Script', cursive", "Freestyle Script"]]],
+    ["G", [["Garamond, Georgia, serif", "Garamond"], ["Georgia, serif", "Georgia"], ["'Gill Sans MT', system-ui, sans-serif", "Gill Sans MT"]]],
+    ["H", [["Haettenschweiler, Impact, sans-serif", "Haettenschweiler"], ["Helvetica, system-ui, sans-serif", "Helvetica"], ["'High Tower Text', Georgia, serif", "High Tower Text"]]],
+    ["I", [["Impact, system-ui, sans-serif", "Impact"], ["'Ink Free', cursive", "Ink Free"], ["Inter, system-ui, sans-serif", "Inter"]]],
+    ["J", [["'Javanese Text', system-ui, sans-serif", "Javanese Text"], ["Jokerman, fantasy, cursive", "Jokerman"], ["'Juice ITC', fantasy, cursive", "Juice ITC"]]],
+    ["K", [["'Kristen ITC', cursive", "Kristen ITC"], ["'Kunstler Script', cursive", "Kunstler Script"]]],
+    ["L", [["Lato, system-ui, sans-serif", "Lato"], ["'Lucida Console', 'Courier New', monospace", "Lucida Console"], ["'Lucida Sans', system-ui, sans-serif", "Lucida Sans"]]],
+    ["M", [["Merriweather, Georgia, serif", "Merriweather"], ["'Microsoft Sans Serif', system-ui, sans-serif", "Microsoft Sans Serif"], ["Montserrat, system-ui, sans-serif", "Montserrat"]]],
+    ["N", [["'Noto Sans', system-ui, sans-serif", "Noto Sans"], ["'Noto Serif', Georgia, serif", "Noto Serif"], ["Nunito, system-ui, sans-serif", "Nunito"]]],
+    ["O", [["'OCR A Extended', 'Courier New', monospace", "OCR A Extended"], ["'Old English Text MT', Georgia, serif", "Old English Text MT"], ["'Open Sans', system-ui, sans-serif", "Open Sans"]]],
+    ["P", [["'Palatino Linotype', Palatino, serif", "Palatino Linotype"], ["'Playfair Display', Georgia, serif", "Playfair Display"], ["Poppins, system-ui, sans-serif", "Poppins"]]],
+    ["Q", [["Quicksand, system-ui, sans-serif", "Quicksand"]]],
+    ["R", [["Roboto, system-ui, sans-serif", "Roboto"], ["'Roboto Mono', 'Courier New', monospace", "Roboto Mono"], ["Rockwell, Georgia, serif", "Rockwell"]]],
+    ["S", [["'Segoe UI', system-ui, sans-serif", "Segoe UI"], ["Sitka, Georgia, serif", "Sitka"], ["Stencil, Impact, fantasy", "Stencil"]]],
+    ["T", [["Tahoma, system-ui, sans-serif", "Tahoma"], ["'Times New Roman', Times, serif", "Times New Roman"], ["'Trebuchet MS', system-ui, sans-serif", "Trebuchet MS"]]],
+    ["V", [["Verdana, system-ui, sans-serif", "Verdana"], ["'Viner Hand ITC', cursive", "Viner Hand ITC"], ["Vivaldi, cursive", "Vivaldi"]]],
+    ["W", [["'Wide Latin', fantasy, Georgia, serif", "Wide Latin"], ["Wingdings, sans-serif", "Wingdings"]]],
+    ["Y", [["'Yu Gothic', system-ui, sans-serif", "Yu Gothic"]]]
   ];
   var SIZES = [["", "Site default"], ["0.7rem", "Extra small"], ["0.8rem", "Small"], ["1rem", "Large"], ["1.125rem", "Extra large"], ["1.25rem", "Huge"]];
-  var WEBFONT_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Poppins:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Nunito:wght@400;600;700&family=Source+Sans+3:wght@400;600&family=Raleway:wght@400;500;600&family=Work+Sans:wght@400;500;600&family=Rubik:wght@400;500;600&family=Mulish:wght@400;600;700&family=Quicksand:wght@400;500;600&family=Karla:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500;700&family=Josefin+Sans:wght@400;600&family=Oswald:wght@400;500&family=PT+Sans:wght@400;700&family=Ubuntu:wght@400;500;700&family=Fira+Sans:wght@400;500;600&family=Noto+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Barlow:wght@400;500;600&family=Cabin:wght@400;500;600&family=Merriweather:wght@400;700&family=Playfair+Display:wght@400;600&family=Crimson+Text:wght@400;600&family=Lora:wght@400;600&family=EB+Garamond:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=PT+Serif:wght@400;700&family=Roboto+Mono:wght@400;500&family=JetBrains+Mono:wght@400;600&family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600&display=swap";
+  var WEBFONT_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@400;700&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap";
 
   function get() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
 
   function loadWebFont(font) {
-    if (!font || /^(Georgia|'Times|'Palatino|Garamond|Cambria|Arial|Verdana|Tahoma|'Trebuchet|'Segoe|Calibri|system-ui|'Courier)/.test(font)) return;
+    if (!font) return;
     if (document.getElementById("acap-fonts")) return;
     var l = document.createElement("link");
     l.id = "acap-fonts"; l.rel = "stylesheet"; l.href = WEBFONT_URL;
@@ -70,6 +70,13 @@
     } else if (bg) {
 
     }
+    if (a.fstyle) {
+      var st = [];
+      if (/bold/.test(a.fstyle)) st.push("font-weight:700 !important;");
+      if (/italic/.test(a.fstyle)) st.push("font-style:italic !important;");
+      if (a.fstyle === "underline") st.push("text-decoration:underline !important;");
+      out.push("body *:not(i):not(.fa):not(svg):not(svg *){" + st.join("") + "}");
+    }
     if (a.font) out.push("body,body *:not(i):not(.fa):not(svg):not(svg *){font-family:" + a.font + " !important;}");
     if (a.fs) {
       out.push("body p,body td,body th,body li,body label,body input,body select,body textarea,body button,body a,body small," + SB + " *:not(svg):not(svg *)," + RB.split(",").map(function (x) { return x.trim() + " *:not(svg):not(svg *)"; }).join(",") + "{font-size:" + a.fs + " !important;}");
@@ -91,7 +98,7 @@
     return "#" + [m[1], m[2], m[3]].map(function (n) { return ("0" + (+n).toString(16)).slice(-2); }).join("");
   }
   function siteDefaults() {
-    var d = { bg: "#1B5E20", text: "#ffffff" };
+    var d = { bg: "#111827", text: "#ffffff" };
     try {
       var s = document.querySelector(SB.split(",")[0]);
       if (s) {
@@ -108,8 +115,10 @@
   function esc(s) { return String(s).replace(/"/g, "&quot;"); }
   function cardHTML() {
     var fonts = FONTS.map(function (g) {
-      return '<optgroup label="' + g[0] + '">' + g[1].map(function (o) { return '<option value="' + esc(o[0]) + '">' + o[1] + "</option>"; }).join("") + "</optgroup>";
+      return '<optgroup label="' + g[0] + '">' + g[1].map(function (o) { return '<option value="' + esc(o[0]) + '" style="font-family:' + esc(o[0]) + '">' + o[1] + "</option>"; }).join("") + "</optgroup>";
     }).join("");
+    var styles = [["", "Normal"], ["bold", "Bold"], ["italic", "Italic"], ["bolditalic", "Bold italic"], ["underline", "Underline"]]
+      .map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("");
     var sizes = SIZES.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("");
     var sw = PRESETS.map(function (p, i) { return '<button type="button" class="acap-sw" data-acap-preset="' + i + '" title="' + p[0] + '" style="background:' + p[0] + '"></button>'; }).join("");
     return '' +
@@ -119,6 +128,7 @@
       '<div><label class="acap-l">Sidebar colour</label><div class="acap-row"><input type="color" data-acap="sbBg"><span class="acap-v" data-acap-val="sbBg"></span></div><div class="acap-sws">' + sw + '</div></div>' +
       '<div><label class="acap-l">Sidebar text colour</label><div class="acap-row"><input type="color" data-acap="sbText"><span class="acap-v" data-acap-val="sbText"></span></div></div>' +
       '<div><label class="acap-l">Font</label><select data-acap="font">' + fonts + '</select></div>' +
+      '<div><label class="acap-l">Font style</label><select data-acap="fstyle">' + styles + '</select></div>' +
       '<div><label class="acap-l">Font size</label><select data-acap="fs">' + sizes + '</select></div>' +
       '<button type="button" class="acap-reset" data-acap-reset>Reset appearance</button>' +
       '<p class="acap-note">Changes apply instantly and are remembered on this device.</p>' +

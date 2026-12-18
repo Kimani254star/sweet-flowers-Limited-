@@ -68,12 +68,12 @@ function renderCards(d, r) {
   const unpaid = d.invoices.filter((i) => i.status !== "Paid").length;
 
   const cards = [
-    { cls: "lime", icon: "👥", label: "Registered Customers", id: "customerCount", val: d.customers.length, spark: sp(d.customers, "#1B5E20"), sub: `${c.cur} new • ${c.text}`, pill: `${d.customers.length} active` },
-    { icon: "📅", label: "Total Received Bookings", id: "bookingCount", val: d.bookings.length, spark: sp(d.bookings, "#2E7D32"), sub: `${confirmed} confirmed • ${pending} pending`, pill: `${pctDone}% completion rate` },
-    { icon: "💬", label: "Inquiries", id: "inquiryCount", val: d.inquiries.length, spark: sp(d.inquiries, "#2E7D32"), sub: `${openInq} open inquiries${openInq ? "" : " • All resolved"}`, pill: openInq ? `${openInq} awaiting reply` : "No backlog" },
+    { cls: "lime", icon: "👥", label: "Registered Customers", id: "customerCount", val: d.customers.length, spark: sp(d.customers, "#1e3a8a"), sub: `${c.cur} new • ${c.text}`, pill: `${d.customers.length} active` },
+    { icon: "📅", label: "Total Received Bookings", id: "bookingCount", val: d.bookings.length, spark: sp(d.bookings, "#3b5bdb"), sub: `${confirmed} confirmed • ${pending} pending`, pill: `${pctDone}% completion rate` },
+    { icon: "💬", label: "Inquiries", id: "inquiryCount", val: d.inquiries.length, spark: sp(d.inquiries, "#3b5bdb"), sub: `${openInq} open inquiries${openInq ? "" : " • All resolved"}`, pill: openInq ? `${openInq} awaiting reply` : "No backlog" },
     { icon: "🛡️", label: "Staff Accounts", id: "salesCount", val: d.staff.length, spark: "", sub: `${d.staff.length} active administrators & staff`, pill: "100% status" },
     { icon: "🖼️", label: "Gallery Images", id: "galleryCount", val: d.gallery.length, spark: "", sub: `${d.gallery.length} uploaded • Public viewable`, thumb: d.gallery[0] && d.gallery[0].image_url },
-    { cls: "serif", icon: "🧾", label: "Total Invoiced (KES)", id: "homeInvoiced", val: fmt(total), spark: sp(d.invoices, "#1B5E20"), sub: `${inv.cur} invoices • ${inv.text}`, pill: "KES currency" },
+    { cls: "serif", icon: "🧾", label: "Total Invoiced (KES)", id: "homeInvoiced", val: fmt(total), spark: sp(d.invoices, "#1e3a8a"), sub: `${inv.cur} invoices • ${inv.text}`, pill: "KES currency" },
     { cls: "amber", icon: "⚠️", label: "Outstanding (KES)", id: "homeOutstanding", val: fmt(out), spark: "", sub: "Pending collection / outstanding invoices", pill: `⚠ Due KES ${fmt(out)}` }
   ];
   setHtml("adCards", cards.map((k) => `
