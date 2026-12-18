@@ -121,8 +121,8 @@ const HANDLERS = {
   staff: person(true),
 
   gallery: {
-    preview: (r) => preview(r.caption || "Gallery image", [["Caption", r.caption], ["Added", when(r.created_at)]], r.image_url),
-    edit: (r) => editForm("Edit Gallery Caption", [{ key: "caption", label: "Caption", value: r.caption }], (v) => update("sfg_gallery", r.id, { caption: v.caption })),
+    preview: (r) => preview(r.caption || "Gallery image", [["Caption", r.caption], ["Category", r.category], ["Added", when(r.created_at)]], r.image_url),
+    edit: (r) => editForm("Edit Gallery Image", [{ key: "caption", label: "Caption", value: r.caption }, { key: "category", label: "Tag / Category", value: r.category }], (v) => update("sfg_gallery", r.id, "category" in r ? { caption: v.caption, category: blank(v.category) } : { caption: v.caption })),
     email: (r) => mail("", "Sweet Flower Garden photo", `${r.caption || "Photo"}\n${r.image_url}\n`),
     delete: async (r) => {
       if (!confirm("Delete this gallery image?")) return;

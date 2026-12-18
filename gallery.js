@@ -8,13 +8,17 @@ export async function listGallery() {
   return data || [];
 }
 
-export async function addGalleryImage(file, caption) {
+export async function addGalleryImage(file, caption, category = "") {
+  if (file.size > 10 * 1024 * 1024) throw new Error("Image is larger than 10MB.");
   const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
   const path = `${Date.now()}-${safe}`;
   const up = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type });
   if (up.error) throw up.error;
   const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
-  const { error } = await supabase.from("sfg_gallery").insert({ image_url: data.publicUrl, storage_path: path, caption });
+  const row = { image_url: data.publicUrl, storage_path: path, caption };
+  let { error } = await supabase.from("sfg_gallery").insert({ ...row, category: category || null, size_bytes: file.size });
+  // Older database without the new columns yet (see gallery-upgrade.sql): save the basics.
+  if (error && /category|size_bytes|column/i.test(error.message || "")) ({ error } = await supabase.from("sfg_gallery").insert(row));
   if (error) { await supabase.storage.from(BUCKET).remove([path]); throw error; }
 }
 

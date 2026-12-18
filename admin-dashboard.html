@@ -133,19 +133,67 @@
                 </table>
             </div>
 
-            <div id="galleryPage" class="admin-page" style="display:none;">
-                <h1>Gallery Management</h1>
-                <div class="admin-form">
-                    <h3 style="margin-bottom:20px;color:#1B5E20;">Add Gallery Image</h3>
-                    <form id="galleryForm">
-                        <label>Image File</label>
-                        <input type="file" id="galleryImageFile" accept="image/*" required>
-                        <label>Caption (optional)</label>
-                        <input type="text" id="galleryCaption" placeholder="e.g. Office landscaping project">
-                        <button type="submit">Add to Gallery</button>
-                    </form>
+            <div id="galleryPage" class="admin-page gal-page" style="display:none;">
+                <div class="gal-head">
+                    <div>
+                        <p class="gal-eyebrow" id="galDateLine">GALLERY &amp; MEDIA HUB</p>
+                        <h1>Gallery Management</h1>
+                        <p class="gal-lede">Manage media assets, client project highlights, and public portfolio images</p>
+                    </div>
+                    <div class="gal-range">
+                        <select id="galRange" aria-label="Date range">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                            <option value="365">Last 12 months</option>
+                            <option value="0">All time</option>
+                            <option value="custom" hidden>Custom range</option>
+                        </select>
+                        <input type="date" id="galFrom" aria-label="From date">
+                        <span>to</span>
+                        <input type="date" id="galTo" aria-label="To date">
+                    </div>
                 </div>
-                <div class="gallery-manage-grid" id="galleryManageGrid"></div>
+                <div class="gal-toolbar">
+                    <input type="search" id="galSearch" placeholder="&#128269; Search images, tags, captions...">
+                    <div class="gal-tools">
+                        <button type="button" class="primary" id="galUploadBtn">+ Upload Image</button>
+                        <button type="button" id="galExport">&#11015; Export CSV</button>
+                        <button type="button" id="galRefresh">&#8635; Refresh</button>
+                        <button type="button" id="galAudit">&#128221; Audit Logs</button>
+                    </div>
+                </div>
+                <section class="gal-panel">
+                    <h3 class="gal-form-title">&#128444; Add Gallery Image</h3>
+                    <form id="galleryForm">
+                        <div class="gal-form-grid">
+                            <div>
+                                <label>Image File</label>
+                                <input type="file" id="galleryImageFile" accept="image/png,image/jpeg,image/*" required>
+                                <small>Drag &amp; drop or click to upload (PNG, JPG up to 10MB)</small>
+                            </div>
+                            <div>
+                                <label>Caption (optional)</label>
+                                <input type="text" id="galleryCaption" placeholder="e.g. Office landscaping project">
+                            </div>
+                            <div>
+                                <label>Tag / Category (optional)</label>
+                                <select id="galleryCategory"></select>
+                            </div>
+                        </div>
+                        <button type="submit" class="gal-add">+ Add to Gallery</button>
+                    </form>
+                </section>
+                <div class="gal-main">
+                    <section class="gal-panel">
+                        <div class="gal-assets-head">
+                            <h3 id="galTitle">Gallery Assets</h3>
+                            <div class="gal-stats" id="galStats"></div>
+                        </div>
+                        <div class="gallery-manage-grid gal-grid" id="galManageGrid"></div>
+                    </section>
+                    <aside class="gal-tele" id="galTele"></aside>
+                </div>
             </div>
 
             <div id="bookingsPage" class="admin-page" style="display:none;">

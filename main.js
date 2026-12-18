@@ -9,6 +9,7 @@ import { openReply } from "./replies.js";
 import { rowAction } from "./actions.js";
 import { convertToInvoice, markInvoicePaid, viewInvoice } from "./invoices.js";
 import { initAdminHome } from "./admin-home.js";
+import { initGalleryAdmin } from "./gallery-admin.js";
 import { loadAdminDashboard, loadSalesDashboard, loadCustomerDashboard, watchTables } from "./dashboards.js";
 
 Object.assign(window, {
@@ -135,6 +136,7 @@ async function boot() {
     if (!(await requireRole(["admin"]))) return;
     const reload = () => loadAdminDashboard().catch((err) => alert(err.message));
     initAdminHome();
+    initGalleryAdmin();
     await reload();
     watchTables(["sfg_bookings", "sfg_profiles", "sfg_gallery", "sfg_quotes", "sfg_invoices"], reload);
     document.addEventListener("sfg:changed", reload);
@@ -153,7 +155,7 @@ async function boot() {
     $("galleryForm")?.addEventListener("submit", run(async (e) => {
       const file = $("galleryImageFile").files[0];
       if (!file) return alert("Choose an image to upload.");
-      await addGalleryImage(file, $("galleryCaption").value.trim());
+      await addGalleryImage(file, $("galleryCaption").value.trim(), $("galleryCategory").value);
       e.target.reset();
       await reload();
     }));

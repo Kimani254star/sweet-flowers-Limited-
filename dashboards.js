@@ -7,6 +7,7 @@ import { esc, setText, setHtml, $ } from "./ui.js";
 import { listCustomers, listStaff } from "./auth.js";
 import { listBookings } from "./bookings.js";
 import { listGallery } from "./gallery.js";
+import { renderGalleryAdmin } from "./gallery-admin.js";
 import { renderAdminHome } from "./admin-home.js";
 
 const STATUSES = ["Pending", "Confirmed", "Completed", "Cancelled"];
@@ -114,11 +115,7 @@ export async function loadAdminDashboard() {
     <td>${actionButtons("staff", u.id, { del: u.role !== "admin" })}</td>
   </tr>`).join("") || "<tr><td colspan='6'>No staff accounts yet.</td></tr>");
 
-  setHtml("galleryManageGrid", gallery.map((g) => `<div class="gallery-manage-item">
-    <img src="${esc(g.image_url)}" alt="${esc(g.caption || "Gallery image")}">
-    <p>${esc(g.caption || "")}</p>
-    ${actionButtons("gallery", g.id)}
-  </div>`).join("") || "<p>No uploaded images yet.</p>");
+  renderGalleryAdmin(gallery);
 }
 
 export async function loadSalesDashboard(profile, editable = true) {
