@@ -957,15 +957,16 @@ background:#f4f6f9;
 }
 
 .admin-sidebar{
-width:260px;
+width:190px;
+flex:none;
 background:#1B5E20;
 color:white;
-padding:30px 20px;
+padding:16px 10px;
 overflow-y:auto;
 }
 
 .admin-sidebar h2{
-margin-bottom:30px;
+margin-bottom:14px;
 font-size:24px;
 }
 
@@ -975,10 +976,10 @@ padding:0;
 }
 
 .admin-sidebar li{
-padding:15px;
+padding:7px 10px;
 cursor:pointer;
-border-radius:8px;
-margin-bottom:10px;
+border-radius:6px;
+margin-bottom:2px;
 transition:.3s;
 }
 
